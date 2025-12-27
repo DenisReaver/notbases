@@ -14,7 +14,7 @@ const ABI = parseAbi([
 
 export default function MainContent() {
   const { address, isConnected } = useAccount();
-  const { connect, connectors, pendingConnector, isPending } = useConnect();
+  const { connect, connectors, isPending } = useConnect();
   const [clicks, setClicks] = useState<bigint>(BigInt(0));
   const [clicking, setClicking] = useState(false);
 
@@ -70,9 +70,7 @@ export default function MainContent() {
                 disabled={isPending}
                 className="px-12 py-6 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl text-3xl font-bold shadow-2xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
               >
-                {isPending && connector.uid === pendingConnector?.uid
-                  ? "Connecting…"
-                  : connector.name}
+                {isPending ? "Connecting…" : connector.name}
               </button>
             ))}
         </div>
