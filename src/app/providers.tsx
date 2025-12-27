@@ -10,10 +10,10 @@ const queryClient = new QueryClient();
 const config = createConfig({
   chains: [base],
   connectors: [
-    injected({ target: "metaMask" }), // Для MetaMask в браузере (достаточно одного!)
+    injected({ target: "metaMask" }), // Для MetaMask в браузере
     coinbaseWallet({
       appName: "NotBase Clicker",
-      preference: { options: "all" }, // Правильный формат: объект с options: "all"
+      preference: { options: "all" }, // Правильный формат: объект + "all" для обоих типов
     }),
   ],
   transports: {
